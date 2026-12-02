@@ -1,0 +1,72 @@
+@import url(../layouts/header.css);
+@import url(../layouts/footer.css);
+
+body{
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    margin: 0;
+    background-color: #F7F8F5;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 8.5rem;
+}
+
+.titulo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    h1{
+        font-family: "Inter", sans-serif;
+        color: #23362E;
+    }
+
+    p{
+        font-family: "Inter", sans-serif;
+    }
+}
+
+form{
+    display: flex;
+    gap: 20px;
+
+    #enviar{
+        width: 9rem;
+        border: none;
+        border-radius: 10px;
+        background-color: #356B50;
+        color: #FFFFFF;
+        font-family: "Inter", sans-serif;
+        font-weight: bold;
+
+    }
+}
+
+.input-email{
+    display: flex;
+    flex-direction: column;
+    
+    input{
+        margin: 5px 5px 5px 0px;
+        width: 25rem;
+        height: 2rem;
+        border-color: #69766D;
+        border-radius: 5px;
+        border-style: solid;
+        border-width: 1px;
+
+    }
+
+    label{
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+    }
+}
+
+

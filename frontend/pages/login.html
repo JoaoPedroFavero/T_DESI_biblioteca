@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="../styles/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <script src="../scripts/layouts.js"></script>
+    <script src="../scripts/integracaoLivros.js" defer></script>
+</head>
+<body>
+    <div id="header"></div>
+
+    <main>
+        <div class="container-imagem">
+            <img id="login-img" src="../assets/login.png" alt="Sala de Leitura">
+        </div>
+
+        <div class="container-login">
+            <div class="mini-container-cabecalho">
+                <h4>Biblioteca Entrelinhas</h4>
+                <h1>Boas-vindas!</h1>
+                <p>Entre com seus dados para acessar o sistema da Biblioteca</p>
+            </div>
+
+            <form action="submit" class="form-login">
+                <label for="email-login">E-mail</label>
+                <input id="email-login" type="text" placeholder="Digite seu e-mail" required>
+
+                <label for="senha-login">Senha</label>
+                <input id="senha-login" type="password" placeholder="Digite sua senha" required>
+
+                <div class="box-acoes">
+                    <div id="lembrar-de-mim">
+                        <input type="checkbox" id="lembrar" name="lembrar">
+                        <p>Lembrar de mim</p>
+                    </div>
+                    
+                    <a href="..//pages/esqueciASenha.html">Esqueci minha senha</a>
+                </div>
+
+                <button id="btn-login">Entrar</button>
+            </form>
+
+            <div class="mini-container-rodape">
+                <p>Não tem cadastro?</p>
+                <a href="">Entre em contato e solicite seu acesso <span><img id="flecha-dir-img" src="../assets/flecha-topo-direita.png" alt="flecha-topo-direita"></span></a>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+</body>
+</html>

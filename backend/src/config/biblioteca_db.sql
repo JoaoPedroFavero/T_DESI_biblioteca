@@ -100,3 +100,13 @@ INSERT INTO emprestimos (data_emprestimo, data_devolucao, livro_id, usuario_id) 
 ('2026-10-05', '2026-10-15', '2', '2');
 
 SELECT * FROM usuarios;
+
+SELECT l.*, g.nome as genero, a.nome_completo as autor FROM livros as l
+       INNER JOIN autores_livros as al
+        ON l.id = al.livro_id
+       INNER JOIN autores as a
+        ON al.autor_id = a.id
+       INNER JOIN livros_generos as lg
+        ON l.id = lg.livro_id
+       INNER JOIN generos as g
+        ON lg.genero_id = g.id;

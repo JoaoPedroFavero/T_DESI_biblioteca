@@ -1,0 +1,167 @@
+@import url(../layouts/header.css);
+@import url(../layouts/footer.css);
+
+body{
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    background-color: #F7F8F5;
+}
+
+main{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 5rem;
+}
+
+/* BOX 1 - IMAGEM ESQUERDA */
+
+#login-img{
+    width: 27rem;
+    margin: 10px;
+}
+
+/* BOX 2 - LOGIN DIREITA */
+.container-login{
+    display: flex;
+    flex-direction: column;
+}
+
+.mini-container-cabecalho{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+
+    h4{
+        font-family: "Lora", serif;
+        margin: 5px 5px 5px 0px;
+        color: #356B50;
+    }
+
+    h1{
+        font-family: "Lora", serif;
+        font-size: 45px;
+        margin: 5px 5px 5px 0px;
+        color: #23362E;
+    }
+
+    p{
+        font-family: "Inter", serif;
+        font-weight: normal;
+        font-size: 12px;
+        margin: 0px 5px 5px 0px;
+        color: #69766D;
+    }
+}
+
+.form-login{
+    display: flex;
+    flex-direction: column;
+
+    input{
+        outline: none;
+        height: 1.7rem;
+        margin: 5px 0px 5px 0px;
+        padding-left: 10px;
+        border-radius: 0.3rem;
+        border-color: #69766d;
+        border-style: solid;
+        border-width: 1px;
+    }
+
+    label{
+        margin-top: 10px;
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        color: #69766D;
+    }
+}
+
+.box-acoes{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    #lembrar-de-mim{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+
+        p{
+            font-family: "Inter", sans-serif;
+            font-size: 12px;
+            color: #69766D;
+        }
+    }
+
+    a{
+        text-decoration: none;
+        color: #356B50;
+        font-family: "Inter", sans-serif;
+        font-weight: bold;
+        font-size: 12px;
+        
+        &:hover{
+            filter: brightness(0.55);
+        }
+    }
+}
+
+#btn-login{
+    border: none;
+    border-radius: 10px;
+    height: 3rem;
+    background-color: #356B50;
+
+    color: #FFFFFF;
+    font-family: "Inter", sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover{
+        filter: brightness(0.75);    
+    }
+}
+
+.mini-container-rodape{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+
+    a{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        font-weight: bold;
+        gap: 5px;
+        color: #356B50;
+        text-decoration: none;
+
+        &:hover{
+            filter: brightness(0.5);
+        }
+    }
+
+    #flecha-dir-img{
+        width: 10px;
+        height: 10px;
+        filter: invert(33%) sepia(19%) saturate(906%) hue-rotate(97deg) brightness(105%) contrast(91%);
+    }
+
+    p{
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        color: #69766D;
+    }
+
+
+}

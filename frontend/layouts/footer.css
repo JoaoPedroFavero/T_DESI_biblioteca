@@ -3,6 +3,7 @@ footer{
     background-color: #F7F8F5;
     padding: 20px;
     display: flex;
+    margin-top: auto;
 
     p{
         margin: 10px;
