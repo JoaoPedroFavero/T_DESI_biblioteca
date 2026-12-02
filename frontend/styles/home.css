@@ -63,7 +63,29 @@ main{
     height: 2.5rem;
     gap: 1.5rem;
 }
-#botoes-card button{
+
+#seta-esq-img{
+    display: flex;
+    max-width: 16px;
+    max-height: 16px;
+    filter: invert(97%) sepia(100%) saturate(0%) hue-rotate(270deg) brightness(103%) contrast(105%); /* Muda pra branco */
+}
+
+#btn-acessar{
+    background-color: #356B50;
+    color: white;
+    text-decoration: none;
+}
+
+#btn-ver-livros{
+    background-color: white;
+    color: #23362E;
+    box-shadow: 0px 0px 2px#23362E;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#botoes-card button, #btn-acessar, #btn-ver-livros{
     height: 100%;
     width: 200px;
     display: flex;
@@ -80,23 +102,8 @@ main{
     }
 }
 
-#seta-esq-img{
-    display: flex;
-    max-width: 16px;
-    max-height: 16px;
-    filter: invert(97%) sepia(100%) saturate(0%) hue-rotate(270deg) brightness(103%) contrast(105%); /* Muda pra branco */
-}
 
-#btn-acessar{
-    background-color: #356B50;
-    color: white;
-}
 
-#btn-ver-livros{
-    background-color: white;
-    color: #23362E;
-    box-shadow: 0px 0px 2px#23362E;
-}
 
 .container-principal-dir{
     display: flex;
