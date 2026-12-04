@@ -41,11 +41,17 @@ CREATE TABLE livros_generos(
 CREATE TABLE usuarios(
 	id INT AUTO_INCREMENT UNIQUE NOT NULL PRIMARY KEY,
 	nome_completo VARCHAR(250) NOT NULL,
-	cpf VARCHAR(250) UNIQUE NOT NULL,
-	email VARCHAR(150) NOT NULL UNIQUE,
-	telefone VARCHAR(20) NOT NULL,
+	cpf VARBINARY(50) UNIQUE NOT NULL,
+    cpf_iv BINARY(12) NOT NULL,
+    cpf_tag BINARY(16) NOT NULL,
+    
+	email VARBINARY(250) NOT NULL UNIQUE,
+    email_iv BINARY(12) NOT NULL,
+    email_tag BINARY(16) NOT NULL,
+	telefone VARCHAR(20) NOT NULL UNIQUE,
 	data_nascimento DATE NOT NULL,
-    senha VARCHAR(250)
+    senha VARCHAR(250),
+    tipo ENUM('usuario', 'admin') NOT NULL DEFAULT 'usuario'
 );
 
 CREATE TABLE emprestimos(

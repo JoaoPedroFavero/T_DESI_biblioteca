@@ -16,6 +16,7 @@ const autoresLivrosRoutes = require(`./routes/autoresLivrosRoutes`);
 const livrosGenerosRoutes = require(`./routes/livrosGenerosRoutes`);
 const usuariosRoutes = require(`./routes/usuariosRoutes`);
 const emprestimosRoutes = require(`./routes/emprestimosRoutes`);
+const authRoutes = require(`./routes/authRoutes`);
 
 app.use(`/livros`, livrosRoutes);
 app.use(`/autores`, autoresRoutes);
@@ -24,6 +25,7 @@ app.use(`/autores-livros`, autoresLivrosRoutes);
 app.use(`/livros-generos`, livrosGenerosRoutes);
 app.use(`/usuarios`, usuariosRoutes);
 app.use(`/emprestimos`, emprestimosRoutes);
+app.use(`/auth`, authRoutes);
 
 const PORT = process.env.API_PORT;
 

@@ -19,10 +19,19 @@ const selecionarPorId = async(id) => {
     return resultado;
 }
 
-const criar = async(nome, cpf, email, telefone, data_nascimento, senha) => {
+const selecionarPorEmail = async(email) => {
     const [resultado] = await db.query(
-        "INSERT INTO usuarios (nome_completo, cpf, email, telefone, data_nascimento, senha) VALUES (?, ?, ?, ?, ?, ?)",
-        [nome, cpf, email, telefone, data_nascimento, senha]
+        "SELECT * FROM usuarios WHERE email = ?",
+        [email]
+    );
+
+    return resultado;
+}
+
+const criar = async(nome, cpf, cpf_iv, cpf_tag, email, email_iv, email_tag, telefone, data_nascimento, senha) => {
+    const [resultado] = await db.query(
+        "INSERT INTO usuarios (nome_completo, cpf, cpf_iv, cpf_tag, email, email_iv, email_tag, telefone, data_nascimento, senha) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        [nome, cpf, cpf_iv, cpf_tag, email, email_iv, email_tag, telefone, data_nascimento, senha]
     );
 
     return {
@@ -65,6 +74,7 @@ const deletar = async(id) => {
 module.exports = {
     selecionarTodos,
     selecionarPorId,
+    selecionarPorEmail,
     criar,
     editar,
     deletar
