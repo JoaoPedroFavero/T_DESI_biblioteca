@@ -1,0 +1,86 @@
+<main id="listas">
+        <div class="container-titulo-cadastrar">
+            <div class="titulo-pagina" >
+                <div id="hiperlinks-pagina" class="hiperlinks-pagina">
+                    <a href="../pages/home.html">Home</a>
+                    <a href=""> / </a>
+                    <a id="hiperlink-dinamico" href="../pages/livros.html">Hiperlink dinamico</a>
+                </div>
+
+                <h1 id="titulo">titulo aqui</h1>
+                <p id="mini-texto">Adicione aqui um mini texto</p>
+            </div>
+
+            <div class="cadastrar">
+                <span><img id="mais-img" src="../assets/mais.png" alt="icone-mais"></span>
+                <button id="btn-cadastrar">Cadastrar</button>
+            </div>
+        </div>
+
+        <div class="container-boxes">
+            <div class="box">
+                <span><img src="../assets/quantidade.png" alt="icone-quantidade"></span>
+                <div>
+                    <h1 id="h1-box-1">quantidade</h1>
+                    <p id="p-box-1">Mensagem</p>
+                </div>
+            </div>
+
+           <div class="box">
+                <span><img src="../assets/check-mark.png" alt="icone-check-mark"></span>
+                <div>
+                    <h1 id="h1-box-2">300</h1>
+                    <p id="p-box-2">Disponiveis para emprestimo</p>
+                </div>
+            </div>
+
+            <div class="box">
+                <span><img src="../assets/prancheta.png" alt="icone prancheta"></span>
+                <div>
+                    <h1 id="h1-box-3">28</h1>
+                    <p id="p-box-3">Exemplares emprestados</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-tabela">
+            <div class="cabecalho-tabela">
+                <div id="titulo-tabela">
+                    <h4>Acervo da biblioteca</h4>
+                </div>
+
+                <div class="lado-direito">                    
+                    <div id="filtro-tabela">
+                        <span><img id="lupa-img" src="../assets/lupa.png" alt="icone-lupa"></span><input type="text" placeholder="Buscar por titulo, codigo ou autor">
+                    </div>
+
+                    <div class="select-generos">
+                        <span><img id="seletor-img" src="../assets/seletor.png" alt="icone-seletor"></span>
+                        <select id="select" class="box-select-generos">
+                            <option value="">Todos os gêneros</option>
+                        </select>
+                    </div>
+                    
+                </div>    
+            </div>
+
+           <table class="tabela-dados">
+                <thead class="cabecalho-dados">
+                    <tr>
+                        <th>ID</th>
+                        <th>LIVRO</th>
+                        <th>AUTOR</th>
+                        <th>GÊNERO</th>
+                        <th>PUBLICAÇÃO</th>
+                        <th>AÇÕES</th>
+                    </tr>
+                </thead>
+                <tbody id="lista">
+                    <tr><td colspan="6"></td></tr>
+                </tbody>
+           </table>
+
+           <p id="mensagem"></p>
+
+        </div>
+    </main>

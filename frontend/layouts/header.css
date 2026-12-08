@@ -28,10 +28,12 @@ header{
     align-items: center;
     gap: 5px;
     margin: 5px 5px 5px 5px;
+    
 }
 .texto-logo h1{
     font-size: 22px;
     color: #23362E;
+    cursor: pointer;
 }
 
 .texto-logo h4{
@@ -55,6 +57,7 @@ header{
     justify-content: center;
     max-width: 32px;
     max-height: 32px;
+    cursor: pointer;
     filter: invert(97%) sepia(100%) saturate(0%) hue-rotate(270deg) brightness(103%) contrast(105%);
     
 }

@@ -1,12 +1,17 @@
 const API_URL = "http://localhost:3001";
-const mensagem = document.getElementById("mensagem");
-const listaLivros = document.getElementById("lista-livros");
-const selectGeneros = document.getElementById("select-generos");
+
+let mensagem;
+let listaLivros;
+let selectGeneros;
+let titulo;
+let miniTexto;
+let hiperlinkDinamico;
+let quantidadeLivrosBox1;
+let textoBox1;
 
 const mostrarMensagem = async(texto, erro = false) => {
     mensagem.textContent = texto;
     mensagem.textContent = erro ? erro : "sucesso";
-    console.log(texto);
 }
 
 const listarLivros = async() => {
@@ -23,11 +28,15 @@ const listarLivros = async() => {
         if(livros.length === 0){
             listaLivros.innerHTML = `
                 <tr>
-                    <td colspan = "5">Nenhum livro cadastrado ainda...</td> 
+                    <td colspan = "6">Nenhum livro cadastrado ainda...</td> 
                 </tr>
             `;
             return;
         }
+
+        quantidadeLivrosBox1.innerHTML = `
+            <h1 id="h1-box-1">${livros.length}</h1>
+        `;
 
         livros.forEach((livro) => {
             listaLivros.innerHTML += `
@@ -43,7 +52,8 @@ const listarLivros = async() => {
         });
         
     } catch(erro){
-        mostrarMensagem(erro, true);
+        console.log("Listar livros", erro)
+        //mostrarMensagem(erro, true);
     }
 }
 
@@ -56,7 +66,7 @@ const listarGeneros = async() => {
         }
 
         const generos = await response.json();
-        selectGeneros.innerHTML = "";
+        selectGeneros.innerHTML = '<option value="">Todos os gêneros</option>';
 
         generos.forEach((genero) => {
             selectGeneros.innerHTML += `
@@ -65,10 +75,26 @@ const listarGeneros = async() => {
         });
 
     } catch(erro){
-        mostrarMensagem(erro, true);
+        console.log("Listar generos", erro);
+        //mostrarMensagem(erro, true);
     }
 }
 
-listarGeneros();
-listarLivros();
+
+document.addEventListener("listas:carregadas", () => {
+    mensagem = document.getElementById("mensagem");
+    listaLivros = document.getElementById("lista");
+    selectGeneros = document.getElementById("select");
+    quantidadeLivrosBox1 = document.getElementById("h1-box-1");
+
+    textoBox1 = document.getElementById("p-box-1").textContent = `Livros cadastrados`;
+    titulo = document.getElementById("titulo").textContent = "Livros";
+    miniTexto = document.getElementById("mini-texto").textContent = "Cadastre novos livros e gerencie o acervo.";
+    hiperlinkDinamico = document.getElementById("hiperlink-dinamico").innerHTML = `
+        <a id="hiperlink-dinamico" href="../pages/livros.html">Livros</a>
+    `;
+
+    listarLivros();
+    listarGeneros();
+}, { once: true });
 
