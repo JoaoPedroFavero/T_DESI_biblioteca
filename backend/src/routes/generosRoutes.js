@@ -3,18 +3,20 @@ const express = require(`express`);
 const router = express.Router();
 
 const generosController = require(`../controllers/generosController`);
+const autenticacao = require(`../middleware/autenticacao`);
+const autorizacao = require(`../middleware/autorizacao`);
 
 //GET
-router.get(`/todos`, generosController.listarGeneros);
-router.get(`/id/:id`, generosController.listarGenerosPorId);
+router.get(`/`, generosController.listarGeneros);
+router.get(`/:id`, generosController.listarGenerosPorId);
 
 //POST
-router.post(`/cadastrar`, generosController.cadastrarGenero);
+router.post(`/cadastrar`, autenticacao, autorizacao(`admin`), generosController.cadastrarGenero);
 
 //PUT
-router.put(`/editar/:id`, generosController.editarGenero);
+router.put(`/editar/:id`, autenticacao, autorizacao(`admin`), generosController.editarGenero);
 
 //DELETE
-router.delete(`/deletar/:id`, generosController.deletarGenero);
+router.delete(`/deletar/:id`, autenticacao, autorizacao(`admin`), generosController.deletarGenero);
 
 module.exports = router;

@@ -60,9 +60,8 @@ const cadastrar = async(req, res) => {
 
         senhaHash = await bcrypt.hash(senha, saltRounds);
         let {iv: ivCpf, tag: tagCpf, valorCriptografado: cpfCriptografado} = await criptografar(cpf);
-        let {iv: ivEmail, tag: tagEmail, valorCriptografado: emailCriptografado} = await criptografar(email);
 
-        const usuariosCadastrado = await usuariosModel.criar(nome, cpfCriptografado, ivCpf, tagCpf, emailCriptografado, ivEmail, tagEmail, telefone, data_nascimento, senhaHash);
+        const usuariosCadastrado = await usuariosModel.criar(nome, cpfCriptografado, ivCpf, tagCpf, email, telefone, data_nascimento, senhaHash);
         res.status(200).json({
             message: `Usuario cadastrado com sucesso`,
             usuario: {
@@ -92,22 +91,15 @@ const cadastrar = async(req, res) => {
 const login = async(req, res) => {
     try{
         const {email, senha} = req.body;
-        
         const usuario = await usuariosModel.selecionarPorEmail(email);
-        const emailDescriptografado = descriptografar({ivArmazenada: usuario[0].ivEmail, tagArmazenada: usuario[0].tagEmail, valorArmazenado: usuario[0].email});
-
-
-        console.log(`Email do body:`, email);
-
+        
         if(usuario.length === 0){
-            console.log(`Retorno de usuario:`, usuario);
             return res.status(400).json({
                 message: `Usuário ou senha incorretos!`
             });
         }
 
-        let verificacao = await bcrypt.compare(senha, usuario.senha);
-        console.log(`Verificacao de senha:`, verificacao);
+        let verificacao = await bcrypt.compare(senha, usuario[0].senha);
 
         if(!verificacao){
             return res.status(400).json({
@@ -116,21 +108,21 @@ const login = async(req, res) => {
         }
 
         const token = jwt.sign(
-            {tipo: usuario.tipo},
+            {tipo: usuario[0].tipo},
             process.env.JWT_SECRET,
-            {subject: String(usuario.id),
+            {subject: String(usuario[0].id),
                 expiresIn: process.env.JWT_EXPIRES_IN
             }
         ); //sign serve pra "criar e assinar" o token, sign( {tipo_usuario: }, process.env.JWT_SECRET, {subject: String(id_usuario), expiresIn: env.JWT_EXPIRES_IN} );
-        
-        res.status(200).json({
+
+        return res.status(200).json({
             message: `Login realizado com sucesso`,
             token,
             usuario:{
-                id: usuario.id,
-                nomeCompleto: usuario.nomeCompleto,
-                email: usuario.email,
-                tipo: usuario.tipo
+                id: usuario[0].id,
+                nomeCompleto: usuario[0].nomeCompleto,
+                email: usuario[0].email,
+                tipo: usuario[0].tipo
             }
         });
 
@@ -142,6 +134,5 @@ const login = async(req, res) => {
     }
     
 }
-
 
 module.exports = {cadastrar, login}

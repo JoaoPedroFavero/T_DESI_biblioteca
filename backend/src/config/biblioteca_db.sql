@@ -45,9 +45,7 @@ CREATE TABLE usuarios(
     cpf_iv BINARY(12) NOT NULL,
     cpf_tag BINARY(16) NOT NULL,
     
-	email VARBINARY(250) NOT NULL UNIQUE,
-    email_iv BINARY(12) NOT NULL,
-    email_tag BINARY(16) NOT NULL,
+	email VARCHAR(250) NOT NULL UNIQUE,
 	telefone VARCHAR(20) NOT NULL UNIQUE,
 	data_nascimento DATE NOT NULL,
     senha VARCHAR(250),
@@ -106,6 +104,7 @@ INSERT INTO emprestimos (data_emprestimo, data_devolucao, livro_id, usuario_id) 
 ('2026-10-05', '2026-10-15', '2', '2');
 
 SELECT * FROM usuarios;
+UPDATE usuarios SET tipo = "admin" WHERE id = 1;
 
 SELECT l.*, g.nome as genero, a.nome_completo as autor FROM livros as l
        INNER JOIN autores_livros as al

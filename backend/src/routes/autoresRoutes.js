@@ -3,18 +3,20 @@ const express = require(`express`);
 const router = express.Router();
 
 const autoresController = require(`../controllers/autoresController`);
+const autenticacao = require(`../middleware/autenticacao`);
+const autorizacao = require(`../middleware/autorizacao`);
 
 //GET
-router.get(`/todos`, autoresController.listarAutores);
-router.get(`/id/:id`, autoresController.listarAutoresPorId);
+router.get(`/`, autoresController.listarAutores);
+router.get(`/:id`, autoresController.listarAutoresPorId);
 
 //POST
-router.post(`/cadastrar`, autoresController.cadastrarAutor);
+router.post(`/cadastrar`, autenticacao, autorizacao(`admin`), autoresController.cadastrarAutor);
 
 //PUT
-router.put(`/editar/:id`, autoresController.editarAutor);
+router.put(`/editar/:id`, autenticacao, autorizacao(`admin`), autoresController.editarAutor);
 
 //DELETE
-router.delete(`/deletar/:id`, autoresController.deletarAutor);
+router.delete(`/deletar/:id`, autenticacao, autorizacao(`admin`), autoresController.deletarAutor);
 
 module.exports = router;

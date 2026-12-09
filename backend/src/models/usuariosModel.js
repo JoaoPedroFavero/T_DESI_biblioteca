@@ -28,10 +28,10 @@ const selecionarPorEmail = async(email) => {
     return resultado;
 }
 
-const criar = async(nome, cpf, cpf_iv, cpf_tag, email, email_iv, email_tag, telefone, data_nascimento, senha) => {
+const criar = async(nome, cpf, cpf_iv, cpf_tag, email, telefone, data_nascimento, senha) => {
     const [resultado] = await db.query(
-        "INSERT INTO usuarios (nome_completo, cpf, cpf_iv, cpf_tag, email, email_iv, email_tag, telefone, data_nascimento, senha) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        [nome, cpf, cpf_iv, cpf_tag, email, email_iv, email_tag, telefone, data_nascimento, senha]
+        "INSERT INTO usuarios (nome_completo, cpf, cpf_iv, cpf_tag, email, telefone, data_nascimento, senha) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        [nome, cpf, cpf_iv, cpf_tag, email, telefone, data_nascimento, senha]
     );
 
     return {

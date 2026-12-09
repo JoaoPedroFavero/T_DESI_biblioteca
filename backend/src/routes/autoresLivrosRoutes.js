@@ -4,13 +4,15 @@ const express = require(`express`);
 const router = express.Router();
 
 const autoresLivrosController = require(`../controllers/autoresLivrosController`);
+const autenticacao = require(`../middleware/autenticacao`);
+const autorizacao = require(`../middleware/autorizacao`);
 
 //GET
-router.get(`/todos`, autoresLivrosController.listarAutoresLivros);
+router.get(`/`, autoresLivrosController.listarAutoresLivros);
 router.get(`/autor/id/:id`, autoresLivrosController.listarAutoresLivrosPorIdAutor);
 router.get(`/livro/id/:id`, autoresLivrosController.listarAutoresLivrosPorIdLivro);
 
 //POST
-router.post(`/cadastrar`, autoresLivrosController.cadastrarAutorLivro);
+router.post(`/cadastrar`, autenticacao, autorizacao(`admin`), autoresLivrosController.cadastrarAutorLivro);
 
 module.exports = router;
