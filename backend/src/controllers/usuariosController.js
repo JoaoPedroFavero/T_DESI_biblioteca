@@ -15,9 +15,9 @@ const listarUsuarios = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             usuarios
-        });
+        );
 
     }catch(err){
         res.status(500).json({
@@ -38,9 +38,9 @@ const listarUsuariosPorId = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             usuario
-        });
+        );
         
     }catch (err){
         res.status(500).json({

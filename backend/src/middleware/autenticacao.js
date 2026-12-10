@@ -31,8 +31,8 @@ const autenticacao = async(req, res, next) => {
         };
 
         req.usuario = {
-            id: usuario.id,
-            tipo: usuario.tipo
+            id: usuario[0].id,
+            tipo: usuario[0].tipo
         };
 
         next();

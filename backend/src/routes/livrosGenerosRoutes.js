@@ -13,6 +13,6 @@ router.get(`/livro/id/:id`, livrosGenerosController.listarLivrosGenerosPorIdLivr
 router.get(`/genero/id/:id`, livrosGenerosController.listarLivrosGenerosPorIdGenero);
 
 //POST
-router.post(`/cadastrar`, autenticacao, autorizacao(`admin`), livrosGenerosController.cadastrarLivroGenero);
+router.post(`/cadastrar`, /*autenticacao, autorizacao(`admin`),*/ livrosGenerosController.cadastrarLivroGenero);
 
 module.exports = router;

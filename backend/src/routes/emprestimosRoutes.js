@@ -7,16 +7,18 @@ const autenticacao = require(`../middleware/autenticacao`);
 const autorizacao = require(`../middleware/autorizacao`);
 
 //GET
-router.get(`/`, autenticacao, emprestimosController.listarEmprestimos);
-router.get(`/:id`, autenticacao, emprestimosController.listarEmprestimosPorId);
+router.get(`/`, emprestimosController.listarEmprestimos);
+router.get(`/:id`, /*autenticacao,*/ emprestimosController.listarEmprestimosPorId);
+router.get(`/livros/:id`, /*autenticacao,*/ emprestimosController.listarEmprestimosPorIdLivro);
+router.get(`/usuarios/:id`, /*autenticacao, autorizacao(`usuario`, `admin`),*/ emprestimosController.listarEmprestimosPorIdUsuario);
 
 //POST
-router.post(`/cadastrar`, autenticacao, autorizacao(`usuario`), emprestimosController.cadastrarEmprestimo);
+router.post(`/cadastrar`, /*autenticacao, autorizacao(`usuario`, `admin`),*/ emprestimosController.cadastrarEmprestimo);
 
 //PUT
-router.put(`/editar/:id`, autenticacao, autorizacao(`admin`), emprestimosController.editarEmprestimo);
+router.put(`/editar/:id`, /*autenticacao, autorizacao(`admin`),*/ emprestimosController.editarEmprestimo);
 
 //DELETE
-router.delete(`/deletar/:id`, autenticacao, autorizacao(`admin`), emprestimosController.deletarEmprestimo);
+router.delete(`/deletar/:id`, /*autenticacao, autorizacao(`admin`),*/ emprestimosController.deletarEmprestimo);
 
 module.exports = router;

@@ -12,9 +12,9 @@ const listarAutoresLivros = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             autoresLivros
-        });
+        );
 
     } catch (err){
         res.status(500).json({
@@ -34,9 +34,9 @@ const listarAutoresLivrosPorIdAutor = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             autorLivros
-        });
+        );
 
     } catch (err){
         res.status(500).json({
@@ -56,9 +56,9 @@ const listarAutoresLivrosPorIdLivro = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             livros
-        });
+        );
 
     } catch (err){
         res.status(500).json({

@@ -11,12 +11,12 @@ router.get(`/`, generosController.listarGeneros);
 router.get(`/:id`, generosController.listarGenerosPorId);
 
 //POST
-router.post(`/cadastrar`, autenticacao, autorizacao(`admin`), generosController.cadastrarGenero);
+router.post(`/cadastrar`, /*autenticacao, autorizacao(`admin`),*/ generosController.cadastrarGenero);
 
 //PUT
-router.put(`/editar/:id`, autenticacao, autorizacao(`admin`), generosController.editarGenero);
+router.put(`/editar/:id`, /*autenticacao, autorizacao(`admin`),*/ generosController.editarGenero);
 
 //DELETE
-router.delete(`/deletar/:id`, autenticacao, autorizacao(`admin`), generosController.deletarGenero);
+router.delete(`/deletar/:id`, /*autenticacao, autorizacao(`admin`),*/ generosController.deletarGenero);
 
 module.exports = router;

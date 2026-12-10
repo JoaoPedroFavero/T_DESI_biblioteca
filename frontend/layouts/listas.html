@@ -4,7 +4,7 @@
                 <div id="hiperlinks-pagina" class="hiperlinks-pagina">
                     <a href="../pages/home.html">Home</a>
                     <a href=""> / </a>
-                    <a id="hiperlink-dinamico" href="../pages/livros.html">Hiperlink dinamico</a>
+                    <a id="hiperlink-dinamico" href="link">Hiperlink dinamico</a>
                 </div>
 
                 <h1 id="titulo">titulo aqui</h1>
@@ -29,16 +29,16 @@
            <div class="box">
                 <span><img src="../assets/check-mark.png" alt="icone-check-mark"></span>
                 <div>
-                    <h1 id="h1-box-2">300</h1>
-                    <p id="p-box-2">Disponiveis para emprestimo</p>
+                    <h1 id="h1-box-2">quantidade</h1>
+                    <p id="p-box-2">Mensagem</p>
                 </div>
             </div>
 
             <div class="box">
                 <span><img src="../assets/prancheta.png" alt="icone prancheta"></span>
                 <div>
-                    <h1 id="h1-box-3">28</h1>
-                    <p id="p-box-3">Exemplares emprestados</p>
+                    <h1 id="h1-box-3">quantidade</h1>
+                    <p id="p-box-3">Mensagem</p>
                 </div>
             </div>
         </div>
@@ -46,18 +46,18 @@
         <div class="container-tabela">
             <div class="cabecalho-tabela">
                 <div id="titulo-tabela">
-                    <h4>Acervo da biblioteca</h4>
+                    <h4 id="texto-titulo-tabela">titulo</h4>
                 </div>
 
                 <div class="lado-direito">                    
                     <div id="filtro-tabela">
-                        <span><img id="lupa-img" src="../assets/lupa.png" alt="icone-lupa"></span><input type="text" placeholder="Buscar por titulo, codigo ou autor">
+                        <span><img id="lupa-img" src="../assets/lupa.png" alt="icone-lupa"></span><input id="input-filtro-tabela" type="text" placeholder="digite aqui o placeholder do filtro">
                     </div>
 
                     <div class="select-generos">
                         <span><img id="seletor-img" src="../assets/seletor.png" alt="icone-seletor"></span>
                         <select id="select" class="box-select-generos">
-                            <option value="">Todos os gêneros</option>
+                            <option value="" id="primeira-selecao">primeira selecao</option>
                         </select>
                     </div>
                     
@@ -65,7 +65,7 @@
             </div>
 
            <table class="tabela-dados">
-                <thead class="cabecalho-dados">
+                <thead class="cabecalho-dados" id="cabecalho-dados">
                     <tr>
                         <th>ID</th>
                         <th>LIVRO</th>

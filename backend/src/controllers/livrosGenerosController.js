@@ -12,9 +12,9 @@ const listarLivrosGeneros = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             livrosGeneros
-        });
+        );
 
     } catch (err){
         res.status(500).json({
@@ -35,9 +35,9 @@ const listarLivrosGenerosPorIdLivro = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             livroBuscado
-        });
+        );
         
     } catch (err){
         res.status(500).json({
@@ -58,9 +58,9 @@ const listarLivrosGenerosPorIdGenero = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             generoBuscado
-        });
+        );
         
     } catch (err){
         res.status(500).json({

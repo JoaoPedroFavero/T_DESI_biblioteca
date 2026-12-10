@@ -1,6 +1,7 @@
 CREATE DATABASE biblioteca_db;
 USE biblioteca_db;
 
+
 CREATE TABLE autores(
 	id INT AUTO_INCREMENT UNIQUE NOT NULL PRIMARY KEY,
 	nome_completo VARCHAR(150) NOT NULL, 
@@ -95,14 +96,6 @@ INSERT INTO livros_generos (livro_id, genero_id) VALUES
 ('3', '1'),
 ('4', '1');
 
-INSERT INTO usuarios (nome_completo, cpf, email, telefone, data_nascimento) VALUES
-('Bento Gonçalves', '46278101050', 'bento@gmail.com', '47991018202', '1995-04-01'),
-('Sung Ji Wong', '69441047090', 'sung@gmail.com', '47999008125', '2001-09-27');
-
-INSERT INTO emprestimos (data_emprestimo, data_devolucao, livro_id, usuario_id) VALUES
-('2026-10-01', '2026-11-01', '1', '1'),
-('2026-10-05', '2026-10-15', '2', '2');
-
 SELECT * FROM usuarios;
 UPDATE usuarios SET tipo = "admin" WHERE id = 1;
 
@@ -115,3 +108,44 @@ SELECT l.*, g.nome as genero, a.nome_completo as autor FROM livros as l
         ON l.id = lg.livro_id
        INNER JOIN generos as g
         ON lg.genero_id = g.id;
+        
+-- Traz o nome e o livro cadatrado naquele id, separados por linha
+SELECT g.*, l.titulo as livro FROM generos as g
+       INNER JOIN livros_generos as lg
+        ON g.id = lg.genero_id
+       INNER JOIN livros as l
+        ON lg.livro_id = l.id;
+
+-- Traz nome, total de livros e quais livros estão cadastrados no genero na mesma linha
+SELECT 
+    g.id,
+    g.nome,
+    COUNT(l.id) AS total_livros,
+    GROUP_CONCAT(l.titulo SEPARATOR ', ') AS livros
+FROM generos AS g
+LEFT JOIN livros_generos AS lg ON g.id = lg.genero_id
+LEFT JOIN livros AS l ON lg.livro_id = l.id
+GROUP BY g.id, g.nome;
+
+-- Somente nome e total de livros
+SELECT 
+    g.id,
+    g.nome,
+    COUNT(lg.livro_id) AS total_livros
+FROM generos AS g
+LEFT JOIN livros_generos AS lg ON g.id = lg.genero_id
+GROUP BY g.id, g.nome;        
+
+
+-- Traz o id, o livro, o usuario e as datas de empréstimo
+SELECT
+	emprestimos.id,
+    livros.titulo AS livro,
+    usuarios.nome_completo AS usuario,
+    emprestimos.data_emprestimo,
+    emprestimos.data_devolucao
+FROM emprestimos
+INNER JOIN livros
+    ON emprestimos.livro_id = livros.id
+INNER JOIN usuarios
+    ON emprestimos.usuario_id = usuarios.id;

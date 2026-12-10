@@ -13,9 +13,9 @@ const listarAutores = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             autores
-        });
+        );
 
     } catch (err){
         res.status(500).json({
@@ -35,9 +35,9 @@ const listarAutoresPorId = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             autor
-        });
+        );
 
     } catch (err){
         res.status(500).json({

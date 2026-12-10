@@ -14,9 +14,9 @@ const listarEmprestimos = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             emprestimos
-        });
+        );
 
     }catch(err){
         res.status(500).json({
@@ -32,13 +32,57 @@ const listarEmprestimosPorId = async (req, res) => {
 
         if(emprestimo.length === 0){
             return res.status(404).json({
-                message: `Nenhum emprestimo com id ${id} cadatrado na biblioteca ainda`
+                message: `Nenhum emprestimo com id ${id} cadastrado na biblioteca ainda`
             });
         }
 
-        res.status(200).json({
+        res.status(200).json(
             emprestimo
+        );
+        
+    }catch(err){
+        res.status(500).json({
+            erro: `Não foi possível realizar a busca. Erro interno do Servidor`
         });
+    }
+}
+
+const listarEmprestimosPorIdLivro = async (req, res) => {
+    try{
+        const id = req.params.id;
+        const emprestimo = await emprestimosModel.selecionarPorIdLivro(id);
+
+        if(emprestimo.length === 0){
+            return res.status(404).json({
+                message: `Nenhum emprestimo com livro de id ${id} cadastrado na biblioteca ainda`
+            });
+        }
+
+        res.status(200).json(
+            emprestimo
+        );
+        
+    }catch(err){
+        res.status(500).json({
+            erro: `Não foi possível realizar a busca. Erro interno do Servidor`
+        });
+    }
+}
+
+const listarEmprestimosPorIdUsuario = async (req, res) => {
+    try{
+        const id = req.params.id;
+        const emprestimo = await emprestimosModel.selecionarPorIdUsuario(id);
+
+        if(emprestimo.length === 0){
+            return res.status(404).json({
+                message: `Nenhum emprestimo com usuario de id ${id} cadastrado na biblioteca ainda`
+            });
+        }
+
+        res.status(200).json(
+            emprestimo
+        );
         
     }catch(err){
         res.status(500).json({
@@ -240,6 +284,8 @@ const deletarEmprestimo = async (req, res) => {
 module.exports = {
     listarEmprestimos,
     listarEmprestimosPorId,
+    listarEmprestimosPorIdLivro,
+    listarEmprestimosPorIdUsuario,
     cadastrarEmprestimo,
     editarEmprestimo,
     deletarEmprestimo

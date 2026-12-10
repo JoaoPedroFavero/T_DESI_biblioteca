@@ -4,7 +4,16 @@ const db = require(`../config/db`);
 
 const selecionarTodos = async() => {
     const [resultado] = await db.query(
-        "SELECT * FROM generos"
+        `
+        SELECT 
+            g.id,
+            g.nome,
+            COUNT(lg.livro_id) AS total_livros
+        FROM generos AS g
+        LEFT JOIN livros_generos AS lg ON g.id = lg.genero_id
+        GROUP BY g.id, g.nome
+        
+        `
     );
 
     return resultado;

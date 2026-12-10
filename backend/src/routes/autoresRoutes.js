@@ -11,12 +11,12 @@ router.get(`/`, autoresController.listarAutores);
 router.get(`/:id`, autoresController.listarAutoresPorId);
 
 //POST
-router.post(`/cadastrar`, autenticacao, autorizacao(`admin`), autoresController.cadastrarAutor);
+router.post(`/cadastrar`, autoresController.cadastrarAutor);
 
 //PUT
-router.put(`/editar/:id`, autenticacao, autorizacao(`admin`), autoresController.editarAutor);
+router.put(`/editar/:id`, autoresController.editarAutor);
 
 //DELETE
-router.delete(`/deletar/:id`, autenticacao, autorizacao(`admin`), autoresController.deletarAutor);
+router.delete(`/deletar/:id`, autoresController.deletarAutor);
 
 module.exports = router;

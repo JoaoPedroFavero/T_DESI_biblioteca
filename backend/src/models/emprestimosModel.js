@@ -4,7 +4,19 @@ const db = require(`../config/db`);
 
 const selecionarTodos = async() => {
     const [resultado] = await db.query(
-        "SELECT * FROM emprestimos"
+        `
+            SELECT
+                emprestimos.id,
+                livros.titulo AS livro,
+                usuarios.nome_completo AS usuario,
+                emprestimos.data_emprestimo,
+                emprestimos.data_devolucao
+            FROM emprestimos
+            INNER JOIN livros
+                ON emprestimos.livro_id = livros.id
+            INNER JOIN usuarios
+                ON emprestimos.usuario_id = usuarios.id;
+        `
     );
 
     return resultado;
@@ -13,6 +25,24 @@ const selecionarTodos = async() => {
 const selecionarPorId = async(id) => {
     const [resultado] = await db.query(
         "SELECT * FROM emprestimos WHERE id = ?",
+        [id]
+    );
+
+    return resultado;
+}
+
+const selecionarPorIdLivro = async(id) => {
+    const [resultado] = await db.query(
+        "SELECT * FROM emprestimos WHERE livro_id = ?",
+        [id]
+    );
+
+    return resultado;
+}
+
+const selecionarPorIdUsuario = async(id) => {
+    const [resultado] = await db.query(
+        "SELECT * FROM emprestimos WHERE usuario_id = ?",
         [id]
     );
 
@@ -61,6 +91,8 @@ const deletar = async(id) => {
 module.exports = {
     selecionarTodos,
     selecionarPorId,
+    selecionarPorIdLivro,
+    selecionarPorIdUsuario,
     criar,
     editar,
     deletar

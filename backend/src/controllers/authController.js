@@ -4,7 +4,6 @@ const usuariosModel = require(`../models/usuariosModel`);
 const validarCpf = require(`validar-cpf`);
 const validadorData = require(`validate-date`);
 const {criptografar} = require(`../utils/secutity/criptografar`);
-const {descriptografar} = require(`../utils/secutity/criptografar`);
 const bcrypt = require(`bcrypt`);
 
 const cadastrar = async(req, res) => {
